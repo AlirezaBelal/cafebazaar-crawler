@@ -42,14 +42,23 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -eu
-          test "$SITE_URL" = 'https://alirezabelal.github.io/cafebazaar-crawler/'
+          case "$SITE_URL" in
+            https://alirezabelal.github.io/cafebazaar-crawler/|https://alirezabelal.ir/cafebazaar-crawler/) ;;
+            *) echo "Unexpected Pages deployment URL: $SITE_URL" >&2; exit 1 ;;
+          esac
           response_file="$(mktemp)"
           trap 'rm -f "$response_file"' EXIT
-          curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 5 "$SITE_URL" --output "$response_file"
+          effective_url="$(curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 5 "$SITE_URL" --output "$response_file" --proto-redir "=https" --write-out "%{url_effective}")"
+          case "$effective_url" in
+            https://alirezabelal.github.io/cafebazaar-crawler/|https://alirezabelal.ir/cafebazaar-crawler/) ;;
+            *) echo "Unexpected Pages response URL: $effective_url" >&2; exit 1 ;;
+          esac
           grep -Fq '<title>CafeBazaar Crawler — Local Python metadata collection</title>' "$response_file"
           grep -Fq 'static product guide' "$response_file"
           grep -Fq 'https://github.com/AlirezaBelal/cafebazaar-crawler' "$response_file"
           grep -Fq 'href="#installation"' "$response_file"
           for asset in styles.css assets/mark.svg assets/collection-flow.svg; do
-            curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 5 "${SITE_URL}${asset}" --output /dev/null
+            asset_url="${effective_url}${asset}"
+            asset_effective_url="$(curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 5 "$asset_url" --proto-redir "=https" --output /dev/null --write-out "%{url_effective}")"
+            test "$asset_effective_url" = "$asset_url"
           done
