@@ -27,7 +27,7 @@ jobs:
       - name: Check production pages after release
         if: github.event_name != 'pull_request'
         env:
-          PRODUCT_URL: https://alirezabelal.github.io/cafebazaar-crawler/
+          PRODUCT_URL: https://alirezabelal.ir/cafebazaar-crawler/
           QA_OUTPUT: qa-evidence/production
         run: |
           node --input-type=module <<'JS'
