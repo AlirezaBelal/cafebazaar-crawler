@@ -32,6 +32,9 @@ for(const [name,url] of sites) for(const width of [320,375,390,768,1024,1440,192
    const landing=await page.request.get(await cta.getAttribute('href'));
    assert.equal(landing.status(),200);
    assert.equal(landing.url(),canonical,'Product CTA reaches the verified custom domain');
+   const redirect=await page.request.get(historical,{maxRedirects:0});
+   assert.equal(redirect.status(),301,'Historical URL permanently redirects');
+   assert.equal(redirect.headers().location,canonical,'Historical URL preserves the project path');
   }
  }
  await page.screenshot({path:out+'/'+name+'-'+width+'.png',fullPage:true});
