@@ -5,7 +5,8 @@ const html=await readFile(new URL('../site/index.html',import.meta.url),'utf8');
 test('publication is static and explains the real collection boundary',()=>{
   assert(html.includes("script-src 'none'"));assert(html.includes("connect-src 'none'"));
   assert(!/<script|<iframe|<form|src="https:/i.test(html));
-  assert(html.includes('https://alirezabelal.github.io/cafebazaar-crawler/'));
+  assert(html.includes('rel="canonical" href="https://alirezabelal.ir/cafebazaar-crawler/"'));
+  assert(html.includes('property="og:url" content="https://alirezabelal.ir/cafebazaar-crawler/"'));
   assert(html.includes('static product guide'));assert(html.includes('not global request limits'));
 });
 test('documented commands use supported flags and local assets exist',async()=>{

@@ -2,7 +2,7 @@
 
 **Local Python software for collecting permitted public CafeBazaar app metadata into SQLite.**
 
-[Product website](https://alirezabelal.github.io/cafebazaar-crawler/) · [Portfolio](https://alirezabelal.github.io/work/lab/cafebazaar-crawler/) · [راهنمای فارسی](QUICKSTART.fa.md) · [Product scope](PRODUCT.md)
+[Product website](https://alirezabelal.ir/cafebazaar-crawler/) · [Portfolio](https://alirezabelal.ir/work/lab/cafebazaar-crawler/) · [راهنمای فارسی](QUICKSTART.fa.md) · [Product scope](PRODUCT.md)
 
 [![Offline tests](https://github.com/AlirezaBelal/cafebazaar-crawler/actions/workflows/tests.yml/badge.svg)](https://github.com/AlirezaBelal/cafebazaar-crawler/actions/workflows/tests.yml)
 
